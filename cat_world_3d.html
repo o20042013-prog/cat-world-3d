@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#171022">
+<title>CAT WORLD 3D</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 25%,#60418c,#21152f 58%,#100d19);color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}
+main{width:min(100%,520px);padding:20px 16px 30px;text-align:center}
+h1{margin:8px 0 4px;font-size:29px;color:#ffe18a;text-shadow:0 3px 15px #ffb84d66}
+.sub{color:#e1d7f1;margin:0 0 12px}
+.scene{height:330px;position:relative;display:grid;place-items:center;perspective:800px;overflow:hidden}
+.glow{position:absolute;width:245px;height:55px;border-radius:50%;background:#d5a5ff55;filter:blur(18px);bottom:34px}
+.cat{position:relative;width:190px;height:245px;transform-style:preserve-3d;filter:drop-shadow(0 18px 16px #08051088);transition:transform .3s}
+.body{position:absolute;width:145px;height:145px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#fff0d9,#d8b6a0 75%);left:23px;top:93px;box-shadow:inset -12px -10px 20px #986f6655}
+.head{position:absolute;width:166px;height:145px;left:12px;top:22px;border-radius:48% 48% 46% 46%;background:linear-gradient(145deg,#fff3df,#d9b7a2 78%);box-shadow:inset -12px -9px 17px #8f655755}
+.ear{position:absolute;top:-4px;width:62px;height:78px;background:#e5c4ad;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 2px 2px #785a55)}
+.ear:after{content:"";position:absolute;inset:18px 14px 8px;background:#d98e9d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.e1{left:7px;transform:rotate(-20deg)}.e2{right:7px;transform:rotate(20deg)}
+.eye{position:absolute;top:58px;width:17px;height:24px;background:#59405a;border-radius:50%;box-shadow:inset 3px 2px 0 #fff}
+.eye:after{content:"";position:absolute;width:5px;height:6px;background:white;border-radius:50%;top:4px;left:4px}
+.eye.l{left:42px}.eye.r{right:42px}
+.nose{position:absolute;top:88px;left:78px;width:12px;height:9px;background:#d77d91;clip-path:polygon(50% 100%,0 0,100% 0)}
+.mouth{position:absolute;top:96px;left:75px;width:18px;height:11px;border-bottom:2px solid #76515a;border-radius:0 0 50% 50%}
+.whisk{position:absolute;top:91px;width:37px;height:1px;background:#9c827c}.w1{left:3px;transform:rotate(8deg)}.w2{left:3px;top:101px;transform:rotate(-8deg)}.w3{right:3px;transform:rotate(-8deg)}.w4{right:3px;top:101px;transform:rotate(8deg)}
+.paw{position:absolute;top:208px;width:42px;height:35px;border-radius:50%;background:#f2d9c6;box-shadow:inset -5px -5px 8px #a77f7655}.p1{left:35px}.p2{right:35px}
+.tail{position:absolute;width:82px;height:95px;border:17px solid #d9b7a2;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;right:-28px;top:126px;transform:rotate(28deg)}
+.cat.dance{animation:dance .48s infinite alternate ease-in-out}
+.cat.dance .tail{animation:tail .25s infinite alternate}
+.cat.talk .mouth{height:17px;background:#9e536b;animation:talk .18s infinite alternate}
+@keyframes dance{from{transform:rotate(-12deg) translateY(0) scale(.98)}to{transform:rotate(12deg) translateY(-13px) scale(1.03)}}
+@keyframes tail{to{transform:rotate(75deg)}}
+@keyframes talk{to{height:5px}}
+.panel{background:#ffffff12;border:1px solid #ffffff25;border-radius:20px;padding:14px;backdrop-filter:blur(10px)}
+#reply{min-height:48px;line-height:1.6;color:#fff2c9;margin:0 0 12px}
+input{width:100%;padding:13px;border:1px solid #ffffff35;border-radius:13px;background:#21172f;color:white;font-size:16px;outline:none}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+button{border:0;border-radius:13px;padding:13px 8px;font-size:15px;font-weight:700;color:#261a2d;background:linear-gradient(135deg,#ffe5a0,#e7b8ff);cursor:pointer}
+button:active{transform:scale(.97)} .wide{grid-column:1/-1;background:linear-gradient(135deg,#a9e9ff,#d4b4ff)}
+.note{font-size:12px;color:#d9cde8;line-height:1.6;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>🐾 CAT WORLD 3D</h1>
+<p class="sub">قطتك اللطيفة التي تتكلم وترقص وتغني!</p>
+<div class="scene">
+<div class="glow"></div>
+<div class="cat" id="cat">
+<div class="tail"></div><div class="body"></div>
+<div class="head"><div class="ear e1"></div><div class="ear e2"></div>
+<div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="mouth"></div>
+<div class="whisk w1"></div><div class="whisk w2"></div><div class="whisk w3"></div><div class="whisk w4"></div></div>
+<div class="paw p1"></div><div class="paw p2"></div>
+</div></div>
+<section class="panel">
+<p id="reply">مرحباً! أنا لولو 🐱 اسألني أي سؤال أو اضغط على زر الميكروفون.</p>
+<input id="msg" placeholder="اكتب شيئاً لتقوله للقطة..." autocomplete="off">
+<div class="buttons">
+<button onclick="sendText()">💬 أرسل للقطة</button>
+<button onclick="listen()">🎙️ تحدث معها</button>
+<button onclick="dance()">💃 ارقصي!</button>
+<button onclick="sing()">🎵 غني لي</button>
+<button class="wide" onclick="say('أنا لولو! أحب اللعب والرقص والمرح معك!')">🔊 اسمع صوت القطة</button>
+</div>
+</section>
+<p class="note">ملاحظة: هذه نسخة تجريبية ثلاثية الأبعاد بتأثيرات CSS. الصوت والتعرّف على الكلام يعتمدان على دعم المتصفح، وقد يعملان بشكل أفضل بعد فتح اللعبة في Safari مع السماح بالميكروفون.</p>
+</main>
+<script>
+const cat=document.getElementById('cat'), reply=document.getElementById('reply'), msg=document.getElementById('msg');
+function say(t){reply.textContent=t;cat.classList.add('talk');if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.95;speechSynthesis.speak(u);u.onend=()=>cat.classList.remove('talk')}else{cat.classList.remove('talk')}}
+function answer(t){let s=t.toLowerCase();if(s.includes('اسم'))return'اسمي لولو! 🐱';if(s.includes('كيف')||s.includes('عامل'))return'أنا بخير وسعيدة بالكلام معك! وأنت؟';if(s.includes('تحب'))return'أحب اللعب والرقص والأغاني اللطيفة!';if(s.includes('كم')&&s.includes('عمر'))return'أنا قطة صغيرة في عالم الألعاب!';if(s.includes('مرحبا')||s.includes('اهلا')||s.includes('سلام'))return'أهلاً بك! يا مرحباً!';if(s.includes('غني')){sing();return'حاضر! هذه أغنية صغيرة لك! 🎶'}return'هذا سؤال جميل! أخبرني أكثر، فأنا لولو وأحب الدردشة معك!';}
+function sendText(){let t=msg.value.trim();if(!t){say('اكتب لي شيئاً أولاً!');return}say(answer(t));msg.value=''}
+msg.addEventListener('keydown',e=>{if(e.key==='Enter')sendText()});
+function dance(){cat.classList.add('dance');say('يلا نرقص مع بعض! 💃');setTimeout(()=>cat.classList.remove('dance'),5000)}
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('ميزة الميكروفون غير مدعومة هنا. اكتب كلامك في المربع وسأرد عليك!');return}let r=new SR();r.lang='ar-SA';r.onresult=e=>{msg.value=e.results[0][0].transcript;sendText()};r.onerror=()=>say('لم أسمعك بوضوح. جرّب الكتابة أو اسمح باستخدام الميكروفون.');r.start()}
+function sing(){say('🎵 مياو مياو، يا أحلى الأصدقاء، نلعب ونضحك في عالم الأضواء! 🎵');try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),notes=[523,659,784,659,587,698,784,523];notes.forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,c.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+i*.22+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.22+.19);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.22);o.stop(c.currentTime+i*.22+.2)})}catch(e){}}
+</script>
+</body></html>
